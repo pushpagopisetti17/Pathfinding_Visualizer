@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathfinding Visualizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Pathfinding Visualizer</h1>
+    <p class="subtitle">Click a mode → click cells → hit Visualize</p>
+  </header>
+
+  <!-- Mode selector -->
+  <div class="mode-bar">
+    <span class="mode-label">Mode:</span>
+    <button class="mode-btn active" id="modeWall" data-mode="wall">✏️ Draw Wall</button>
+    <button class="mode-btn" id="modeErase" data-mode="erase">🧹 Erase</button>
+    <button class="mode-btn" id="modeStart" data-mode="start">🟢 Set Start</button>
+    <button class="mode-btn" id="modeEnd" data-mode="end">🔴 Set End</button>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="control-group">
+      <label for="algo">Algorithm</label>
+      <select id="algo">
+        <option value="bfs">Breadth-First Search</option>
+        <option value="dfs">Depth-First Search</option>
+        <option value="dijkstra">Dijkstra</option>
+        <option value="astar">A* Search</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="speed">Speed</label>
+      <select id="speed">
+        <option value="0">Fast</option>
+        <option value="5" selected>Normal</option>
+        <option value="20">Slow</option>
+      </select>
+    </div>
+    <button id="runBtn" class="btn primary">▶ Visualize</button>
+    <button id="clearPathBtn" class="btn">Clear Path</button>
+    <button id="clearWallsBtn" class="btn">Clear Board</button>
+    <button id="randomWallsBtn" class="btn">Random Walls</button>
+    <button id="mazeBtn" class="btn">Generate Maze</button>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <span><i class="box start"></i> Start</span>
+    <span><i class="box end"></i> End</span>
+    <span><i class="box wall"></i> Wall</span>
+    <span><i class="box visited"></i> Visited</span>
+    <span><i class="box path"></i> Shortest Path</span>
+  </div>
+
+  <!-- Grid -->
+  <div id="grid" class="grid"></div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <span class="stat-label">Nodes Visited</span>
+      <span class="stat-value" id="statVisited">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Path Length</span>
+      <span class="stat-value" id="statPath">-</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Time Elapsed</span>
+      <span class="stat-value" id="statTime">-</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Status</span>
+      <span class="stat-value" id="statStatus">Ready</span>
+    </div>
+  </div>
+
+  <!-- Complexity Panel -->
+  <div class="complexity-panel">
+    <h2>Algorithm Complexity</h2>
+    <table class="complexity-table">
+      <thead>
+        <tr>
+          <th>Algorithm</th>
+          <th>Time Complexity</th>
+          <th>Space Complexity</th>
+          <th>Shortest Path?</th>
+          <th>Heuristic?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="row-bfs">
+          <td>BFS</td>
+          <td>O(V + E)</td>
+          <td>O(V)</td>
+          <td class="yes">✅ Yes (unweighted)</td>
+          <td class="no">❌ No</td>
+        </tr>
+        <tr id="row-dfs">
+          <td>DFS</td>
+          <td>O(V + E)</td>
+          <td>O(V)</td>
+          <td class="no">❌ No</td>
+          <td class="no">❌ No</td>
+        </tr>
+        <tr id="row-dijkstra">
+          <td>Dijkstra</td>
+          <td>O((V + E) log V)</td>
+          <td>O(V)</td>
+          <td class="yes">✅ Yes</td>
+          <td class="no">❌ No</td>
+        </tr>
+        <tr id="row-astar">
+          <td>A*</td>
+          <td>O(E log V)</td>
+          <td>O(V)</td>
+          <td class="yes">✅ Yes</td>
+          <td class="yes">✅ Manhattan</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="complexity-note" id="complexityNote"></div>
+  </div>
+
+  <footer>
+    <p>V = grid cells (nodes) · E = edges between cells · Select a mode above before clicking the grid</p>
+  </footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
